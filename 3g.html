@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>assginment</title>
+</head>
+
+<body>
+  <div class="js-container"></div>
+
+  <script src="https://unpkg.com/supersimpledev/react.js"></script>
+  <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+  <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+  <script type="text/babel">
+
+
+    function DisplayMessage({ inputText }) {
+      return (
+        <>
+          <p>{inputText}</p>
+        </>
+      );
+    }
+
+    function App() {
+      const [inputText, setInputText] = React.useState("");
+
+      function handleChange(event) {
+        setInputText(event.target.value);
+      }
+
+      // using level up state here
+      return (
+        <>
+          <input
+            type="text"
+            size="30"
+            onChange={handleChange}
+            value={inputText}>
+          </input>
+          <DisplayMessage inputText={inputText} />
+        </>
+      );
+    }
+
+    const container = document.querySelector('.js-container');
+    ReactDOM.createRoot(container).render(<App />);
+
+  </script>
+</body>
+
+</html>
